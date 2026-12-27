@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A CAD asset repository, not a software project: parametric designs and 3D-printable accessories for vintage 1964–1969 1/6 scale (12-inch) articulated figures. There is no build, lint, or test tooling.
+
+As of this writing the repo is only a scaffold: `cad/`, `stl/`, `docs/`, and `profiles/` contain nothing but `.gitkeep`.
+
+## CAD tool
+
+Designs are modeled in SolidCraft, driven through the `solidcraft` MCP server. The server is set up in the user's own Claude Code config, not in this repo. The README's mentions of FreeCAD, Fusion 360, and SolidWorks predate this choice.
+
+- Save the native design (`.sc`) in `cad/` with `file.save_as`, and export STEP beside it with `file.export_step`.
+- Export print meshes to `stl/` with `file.export_3mf` or `file.export_stl`. The `also_export` save option writes next to the design file, so it does not put meshes in `stl/`.
+- If a tool reply says the session is headless, the user cannot see the model. To watch it live, they enable Preferences > Assistant > Agents through MCP > Let AI agents connect in SolidCraft.
+
+## Workflow across directories
+
+1. `cad/`: SolidCraft source files plus STEP exports. This is the source of truth; make changes here, not in meshes.
+2. `stl/`: print-ready `.stl`/`.3mf` meshes exported from `cad/`, grouped by accessory.
+3. Test-fit a low-infill draft print before the final detailed print.
+4. `profiles/`: slicer profiles, clearance test results, and material notes.
+
+`docs/` holds reference dimensions, patent notes, and CAD workflow guides.
+
+## Dimensions and fit
+
+`README.md` holds the baseline figure measurements and the clearance values; read it before modeling anything. All dimensions are in millimetres.
+
+- Baselines are raw figure measurements. Fit clearance is applied on top of them, so keep the two as separate parameters.
+- Armor offset depends on what the figure wears: 2–3 mm over a bare torso, 4–6 mm over a cloth uniform.
+- Helmets need adjustable head dimensions, because 1964–1966 soft vinyl heads may have shrunk.
+- Do not substitute modern 1/6 scale body proportions; the vintage figures are chunkier in the chest, hands, and feet.
+
+## Known gaps
+
+- `README.md` links to `docs/gi_joe_accessory_cad_guide.md` for the full measurement table, CAD offsets, and clamshell blocking workflow, but that file does not exist. Do not guess at its contents.
+- `LICENSE` is MIT, while the README's License section still says a license has yet to be chosen (suggesting CC BY-NC-SA 4.0 for models).
+
+## Constraints
+
+- Keep the README's trademark disclaimer: the project is independent, non-commercial, and not affiliated with Hasbro.
+- `.gitignore` excludes G-code and all `*.lock` files, so a dependency lockfile with that extension would be silently untracked if scripts are ever added.
