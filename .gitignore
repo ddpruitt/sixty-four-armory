@@ -1,55 +1,57 @@
-# Prerequisites
-*.d
+# -----------------------------
+# CAD Backup & Temp Files
+# -----------------------------
+# FreeCAD backups
+*.FCStd1
+*.FCStd2
+*.FCStd.*
+*.fcbak
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+# Fusion 360 / Autodesk / SolidWorks temp & lock files
+*.bak
+*.lck
+~$*
+*.swb
+*.sldlfp
+*.tmp
 
-# Linker output
-*.ilk
-*.map
-*.exp
+# Blender backups
+*.blend1
+*.blend2
+*.blend@
 
-# Precompiled Headers
-*.gch
-*.pch
+# KiCad / OpenSCAD / misc
+*.scad~
+*.orig
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+# -----------------------------
+# 3D Printing / Slicer Outputs
+# -----------------------------
+# Generated G-code (keep source .stl/.3mf/.step instead)
+*.gcode
+*.gco
+*.bgcode
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+# PrusaSlicer / OrcaSlicer / Bambu Studio temp files
+*.prusa
+*.lock
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+# -----------------------------
+# Large Binary Caches (Optional)
+# -----------------------------
+# Uncomment below if you prefer not to track raw scans or heavy renders
+# *.obj
+# *.ply
+# *.exr
+# *.hdr
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
-
-# debug information files
-*.dwo
+# -----------------------------
+# OS & Editor Metadata
+# -----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
