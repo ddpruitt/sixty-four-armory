@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A CAD asset repository, not a software project: parametric designs and 3D-printable accessories for vintage 1964–1969 1/6 scale (12-inch) articulated figures. There is no build, lint, or test tooling.
 
-As of this writing the repo is only a scaffold: `cad/`, `stl/`, `docs/`, and `profiles/` contain nothing but `.gitkeep`.
+As of this writing the repo is only a scaffold: `cad/`, `stl/`, and `profiles/` contain nothing but `.gitkeep`. Only `docs/` has content.
 
 ## CAD tool
 
@@ -27,7 +27,7 @@ Designs are modeled in SolidCraft, driven through the `solidcraft` MCP server. T
 
 ## Dimensions and fit
 
-`README.md` holds the baseline figure measurements and the clearance values; read it before modeling anything. All dimensions are in millimetres.
+`docs/gi_joe_accessory_cad_guide.md` holds the full measurement table, clearances, and the helmet and chest armor workflows; read it before modeling anything. `README.md` repeats a summary of the numbers, so update both when one changes. All dimensions are in millimetres.
 
 - Baselines are raw figure measurements. Fit clearance is applied on top of them, so keep the two as separate parameters.
 - Armor offset depends on what the figure wears: 2–3 mm over a bare torso, 4–6 mm over a cloth uniform.
@@ -36,7 +36,8 @@ Designs are modeled in SolidCraft, driven through the `solidcraft` MCP server. T
 
 ## Known gaps
 
-- `README.md` links to `docs/gi_joe_accessory_cad_guide.md` for the full measurement table, CAD offsets, and clamshell blocking workflow, but that file does not exist. Do not guess at its contents.
+- The guide's chest width and depth do not match its chest circumference. Get caliper measurements from the user before finalizing torso armor; other values marked "verify" in the guide also need checking.
+- `docs/images/patent_sheet_bearded_figure_unverified.jpeg` is not from U.S. Patent 3,277,602 (its part numbers do not match the patent text) and its patent number is unknown. Do not use it for 1964–1969 fit; use `docs/images/patent-3277602-drawings.png` instead. Neither image in `docs/images/` has a scale.
 - `LICENSE` is MIT, while the README's License section still says a license has yet to be chosen (suggesting CC BY-NC-SA 4.0 for models).
 
 ## Constraints
